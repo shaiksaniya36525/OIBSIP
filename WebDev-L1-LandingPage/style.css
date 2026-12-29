@@ -1,0 +1,460 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap');
+
+/* =========================
+   1. GLOBAL STYLES
+========================= */
+
+:root {
+    --sage: #5f6b53;
+    --sage-dark: #414b39;
+    --sage-light: #dfe2d8;
+    --blush: #e8b9b5;
+    --peach: #f3e4dd;
+    --cream: #f4f1ec;
+    --white: #fffdf9;
+    --text: #4a4944;
+    --pad: clamp(20px, 7vw, 110px);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Figtree', Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--cream);
+}
+
+h1,
+h2,
+h3,
+.logo {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    color: var(--sage);
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    margin-bottom: 20px;
+}
+
+section {
+    scroll-margin-top: 80px;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* =========================
+   2. NAVIGATION BAR
+========================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--peach);
+    border-bottom: 1px solid #e6d3cb;
+}
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 24px;
+    padding: 14px var(--pad);
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--sage);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    border-color: var(--sage);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: 4px;
+}
+
+
+/* =========================
+   3. HERO SECTION
+========================= */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    min-height: 88vh;
+    background: var(--peach);
+    overflow: hidden;
+}
+
+.hero-content {
+    padding: 64px var(--pad);
+    position: relative;
+    z-index: 1;
+}
+
+.tagline {
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    color: var(--sage);
+}
+
+.hero h1 {
+    font-size: clamp(3.2rem, 8vw, 6.5rem);
+    line-height: 0.95;
+    margin: 16px 0 24px;
+}
+
+.hero-content > p:not(.tagline) {
+    max-width: 40ch;
+}
+
+/* Beauty model image */
+
+.hero::after {
+    content: "";
+    display: block;
+    align-self: stretch;
+    min-height: 480px;
+
+    background:
+        url("https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=85&utm_source=chatgpt.com")
+        center 25% / cover no-repeat,
+        var(--blush);
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 12px 36px;
+    background: var(--sage);
+    color: white;
+    text-decoration: none;
+    border-radius: 40px;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    background: var(--sage-dark);
+    transform: translateY(-3px);
+}
+
+
+/* =========================
+   4. ABOUT SECTION
+========================= */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 48px;
+    background: #eeeee7;
+}
+
+.about h2,
+.about p {
+    grid-column: 1;
+    padding-left: var(--pad);
+}
+
+.about h2 {
+    align-self: end;
+    padding-top: 110px;
+}
+
+.about h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 2px;
+    margin-top: 20px;
+    background: var(--blush);
+}
+
+.about p {
+    padding-bottom: 80px;
+    max-width: 42ch;
+}
+
+/* Skincare product photograph */
+
+.about::after {
+    content: "";
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    min-height: 440px;
+
+    background:
+        url("https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=&q")
+        center / cover no-repeat,
+        #dfe2d8;
+}
+
+
+/* =========================
+   5. COLLECTIONS SECTION
+========================= */
+
+.collections {
+    padding: 96px var(--pad) 120px;
+    background: var(--cream);
+}
+
+.section-description {
+    max-width: 40ch;
+}
+
+.collection-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 28px;
+    margin-top: 48px;
+}
+
+/* Collection image area */
+
+.collection-card::before {
+    content: "";
+    display: block;
+    aspect-ratio: 4 / 5;
+    margin-bottom: 20px;
+    border-radius: 4px;
+
+    background-image:
+        var(--photo);
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    transition: transform 0.5s ease;
+}
+
+/* Skincare image */
+
+.collection-card:nth-child(1) {
+    --photo: url("https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=900&q=85");
+}
+
+/* Makeup image */
+
+.collection-card:nth-child(2) {
+    --photo: url("https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85");
+
+    margin-top: 56px;
+}
+
+/* Self-care image */
+
+.collection-card:nth-child(3) {
+    --photo: url("https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=900&q=85");
+}
+
+.collection-card {
+    overflow: hidden;
+}
+
+.collection-card:hover::before {
+    transform: scale(1.04);
+}
+
+.collection-card h3 {
+    font-size: 1.9rem;
+    margin-bottom: 8px;
+    color: var(--sage);
+}
+
+.collection-card p {
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+
+/* =========================
+   6. FOOTER
+========================= */
+
+footer {
+    padding: 56px var(--pad) 32px;
+    text-align: center;
+    background: var(--sage-light);
+}
+
+footer h3 {
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+}
+
+footer a {
+    color: var(--sage);
+}
+
+footer p:last-child {
+    margin-top: 24px;
+    font-size: 0.85rem;
+}
+
+
+/* =========================
+   7. TABLET RESPONSIVENESS
+========================= */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        justify-content: center;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .hero-content {
+        padding-block: 65px;
+    }
+
+    .hero::after {
+        min-height: 420px;
+        background-position: center 25%;
+    }
+
+    .about {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .about h2,
+    .about p {
+        padding-inline: var(--pad);
+    }
+
+    .about h2 {
+        padding-top: 64px;
+    }
+
+    .about p {
+        padding-bottom: 40px;
+    }
+
+    .about::after {
+        min-height: 320px;
+    }
+
+    .collections {
+        padding-block: 64px;
+    }
+
+    .collection-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .collection-card:nth-child(2) {
+        margin-top: 0;
+    }
+
+    section {
+        scroll-margin-top: 110px;
+    }
+}
+
+
+/* =========================
+   8. MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 520px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 18px;
+        font-size: 0.9rem;
+    }
+
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+
+    .hero::after {
+        min-height: 350px;
+    }
+
+    .collection-container {
+        grid-template-columns: 1fr;
+    }
+
+    .collection-card::before {
+        aspect-ratio: 4 / 4;
+    }
+
+    footer {
+        padding-inline: 20px;
+    }
+}
+
+
+/* =========================
+   9. ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
+
